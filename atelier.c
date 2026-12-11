@@ -18,6 +18,10 @@ void atelier_reinitialiser(Atelier *atelier)
 {
     /* TODO - MEMBRE B : atelier_reinitialiser.
        Retirer l'instruction provisoire et respecter le contrat de l'enonce. */
+    atelier->commandes=NULL;
+    atelier->nb_commandes=0;
+    atelier->capacite=0;
+    atelier->simulation_valide=0;
     (void)atelier;
 }
 
@@ -25,6 +29,14 @@ int atelier_rechercher(const Atelier *atelier, int id)
 {
     /* TODO - MEMBRE B : atelier_rechercher.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
+    if (atelier == NULL || atelier->commandes == NULL) {
+        return -1;
+    }
+    for (int i = 0; i < atelier->nb_commandes; i++) {
+        if (id == atelier->commandes[i]->id) {
+            return i;
+        }
+    }
     (void)atelier;
     (void)id;
     return -1;
@@ -34,14 +46,50 @@ int atelier_agrandir(Atelier *atelier)
 {
     /* TODO - MEMBRE B : atelier_agrandir.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
+    if (atelier->nb_commandes < atelier->capacite) {
+        return 1;
+    }
+    else if (atelier->capacite == 0){
+        Commande **tmp = malloc(4* sizeof(*tmp));
+        if (tmp == NULL) {   // tmp = Commande array, *tmp = 1 commande, **tmp = what's in commande
+            return 0;
+        }
+        atelier->capacite =4;
+        atelier->commandes = tmp;
+        return 1;
+    }
+    else {
+        Commande **tmp = realloc(atelier->commandes, (atelier->capacite * 2) * sizeof(*tmp) ); // atelier->commande = array
+        if (tmp == NULL) {   // tmp = Commande array, *tmp = 1 commande, **tmp = what's in commande
+            return 0;
+        }
+        atelier->commandes = tmp;
+        atelier->capacite *= 2;
+        return 1;
+    }
+
     (void)atelier;
     return 0;
 }
 
-int atelier_ajouter(Atelier *atelier, const Commande *commande)
-{
+int atelier_ajouter(Atelier *atelier, const Commande *commande){
     /* TODO - MEMBRE B : atelier_ajouter.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
+    if (atelier == NULL || !commande_est_valide(commande)) {
+        return 0;
+    }
+    if (atelier_rechercher(atelier, commande->id) != -1) {
+        return 0;                       /* id déjà utilisé */
+    }
+    if (!atelier_agrandir(atelier)) {
+        return 0;
+    }
+
+    atelier->commandes[atelier->nb_commandes] = (Commande *)commande;
+    atelier->nb_commandes++;
+    atelier->simulation_valide = 0;
+    return 1;
+
     (void)atelier;
     (void)commande;
     return 0;
