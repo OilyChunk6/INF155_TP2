@@ -110,9 +110,58 @@ int fichiers_charger_commandes(const char *nom_fichier, Atelier *atelier)
 
 int fichiers_sauvegarder_resultats(const char *nom_fichier, const Atelier *atelier)
 {
-    /* TODO - MEMBRE C : fichiers_sauvegarder_resultats.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)nom_fichier;
-    (void)atelier;
-    return 0;
+    /* DONE - MEMBRE C : fichiers_sauvegarder_resultats.*/
+    if (nom_fichier == NULL || atelier == NULL)
+    {
+        return 0;
+    }
+
+    if (atelier->simulation_valide == 0)
+    {
+        return 0;
+    }
+
+    FILE *fichier = fopen(nom_fichier, "w");
+
+    if (fichier == NULL)
+    {
+        return 0;
+    }
+
+    int succes = 1;
+
+    if (fprintf(fichier,
+        "id;description;demandeur;arrivee;duree;priorite;debut;fin;attente\n") < 0)
+    {
+        succes = 0;
+    }
+
+    for (int i = 0; i < atelier->nb_commandes && succes; i++)
+    {
+        const Commande *commande = atelier->commandes[i];
+
+        int attente = commande->debut - commande->arrivee;
+
+        if (fprintf(fichier, "%d;%s;%s;%d;%d;%d;%d;%d;%d\n",
+            commande->id,
+            commande->description,
+            commande->demandeur,
+            commande->arrivee,
+            commande->duree,
+            commande->priorite,
+            commande->debut,
+            commande->fin,
+            attente) < 0)
+        {
+            succes = 0;
+        }
+    }
+
+    if (fclose(fichier) != 0)
+    {
+        succes = 0;
+    }
+
+    return succes;
 }
+
