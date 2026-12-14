@@ -12,7 +12,7 @@ Indiquer les logins COGNELO et suivre l'ordre conseillé pour débloquer les aut
 | --- | --- | ---: | --- |
 | Le membre A | [Login COGNELO du membre A] | 5 | `commande_est_valide`, `commande_liberer`, `commande_initialiser`, `simulation_selectionner_commande`, `atelier_supprimer` |
 | Le membre B | [Login COGNELO du membre B] | 6 | `atelier_reinitialiser`, `atelier_rechercher`, `atelier_agrandir`, `atelier_ajouter`, `simulation_prochaine_arrivee`, `simulation_executer` |
-| Le membre C | [Login COGNELO du membre C] | 6 | `lecture_agrandir_tampon`, `atelier_liberer`, `atelier_modifier_priorite`, `simulation_attente_moyenne`, `fichiers_sauvegarder_resultats`, `fichiers_charger_commandes` |
+| Le membre C | [ets528@cognelo.org] | 6 | `lecture_agrandir_tampon`, `atelier_liberer`, `atelier_modifier_priorite`, `simulation_attente_moyenne`, `fichiers_sauvegarder_resultats`, `fichiers_charger_commandes` |
 
 La répartition ne suggère PAS que chaque membre est uniquement responsable de ses propres fonctions. Chaque membre devrait réviser indépendamment les fonctions des autres membres du groupe (revue par les pairs)
 
