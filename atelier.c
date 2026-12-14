@@ -22,7 +22,6 @@ void atelier_reinitialiser(Atelier *atelier)
     atelier->nb_commandes=0;
     atelier->capacite=0;
     atelier->simulation_valide=0;
-    (void)atelier;
 }
 
 int atelier_rechercher(const Atelier *atelier, int id)
@@ -37,9 +36,7 @@ int atelier_rechercher(const Atelier *atelier, int id)
             return i;
         }
     }
-    (void)atelier;
-    (void)id;
-    return -1;
+
 }
 
 int atelier_agrandir(Atelier *atelier)
@@ -68,8 +65,6 @@ int atelier_agrandir(Atelier *atelier)
         return 1;
     }
 
-    (void)atelier;
-    return 0;
 }
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande){
@@ -89,10 +84,6 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande){
     atelier->nb_commandes++;
     atelier->simulation_valide = 0;
     return 1;
-
-    (void)atelier;
-    (void)commande;
-    return 0;
 }
 
 int atelier_supprimer(Atelier *atelier, int id)
