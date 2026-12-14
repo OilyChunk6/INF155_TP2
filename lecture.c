@@ -8,11 +8,50 @@
 
 int lecture_agrandir_tampon(char **tampon, size_t *capacite)
 {
-    /* TODO - MEMBRE C : lecture_agrandir_tampon.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)tampon;
-    (void)capacite;
-    return 0;
+    /* DONE - MEMBRE C : lecture_agrandir_tampon.*/
+    if (tampon == NULL || capacite == NULL)
+    {
+        return 0;
+    }
+
+    if (*tampon == NULL && *capacite == 0)
+    {
+        char *nouveau = malloc(128);
+
+        if (nouveau == NULL)
+        {
+            return 0;
+        }
+
+        *tampon = nouveau;
+        *capacite = 128;
+
+        return 1;
+    }
+
+    if (*tampon == NULL || *capacite == 0)
+    {
+        return 0;
+    }
+
+    if (*capacite > SIZE_MAX / 2)
+    {
+        return 0;
+    }
+
+    size_t nouvelle_capacite = *capacite * 2;
+
+    char *nouveau = realloc(*tampon, nouvelle_capacite);
+
+    if (nouveau == NULL)
+    {
+        return 0;
+    }
+
+    *tampon = nouveau;
+    *capacite = nouvelle_capacite;
+
+    return 1;
 }
 
 /* FOURNIE - fonction complete, a conserver. */

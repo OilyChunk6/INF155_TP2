@@ -33,12 +33,79 @@ static Commande *analyser_commande(char *ligne)
 
 int fichiers_charger_commandes(const char *nom_fichier, Atelier *atelier)
 {
-    /* TODO - MEMBRE C : fichiers_charger_commandes.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)nom_fichier;
-    (void)atelier;
-    (void)analyser_commande; /* Auxiliaire fourni a utiliser. */
-    return 0;
+    /* DONE - MEMBRE C : fichiers_charger_commandes.*/
+    if (nom_fichier == NULL || atelier == NULL)
+    {
+        return 0;
+    }
+
+    FILE *fichier = fopen(nom_fichier, "r");
+
+    if (fichier == NULL)
+    {
+        return 0;
+    }
+
+    Atelier *temporaire = atelier_initialiser();
+
+    if (temporaire == NULL)
+    {
+        fclose(fichier);
+        return 0;
+    }
+
+    int succes = 1;
+    int resultat;
+    char *ligne = NULL;
+
+    while ((resultat = lecture_ligne(fichier, &ligne)) == LECTURE_OK)
+    {
+        Commande *commande = analyser_commande(ligne);
+
+        free(ligne);
+        ligne = NULL;
+
+        if (commande == NULL)
+        {
+            succes = 0;
+            break;
+        }
+
+        if (atelier_ajouter(temporaire, commande) == 0)
+        {
+            commande_liberer(commande);
+            succes = 0;
+            break;
+        }
+    }
+
+    free(ligne);
+
+    if (resultat == LECTURE_ERREUR)
+    {
+        succes = 0;
+    }
+
+    if (fclose(fichier) != 0)
+    {
+        succes = 0;
+    }
+
+    if (succes == 0)
+    {
+        atelier_liberer(temporaire);
+        return 0;
+    }
+
+    Atelier ancien = *atelier;
+
+    *atelier = *temporaire;
+
+    *temporaire = ancien;
+
+    atelier_liberer(temporaire);
+
+    return 1;
 }
 
 int fichiers_sauvegarder_resultats(const char *nom_fichier, const Atelier *atelier)
