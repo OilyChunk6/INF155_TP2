@@ -1,5 +1,4 @@
 #include "commande.h"
-
 #include <stdlib.h>
 #include <string.h>
 
@@ -46,7 +45,7 @@ int commande_est_valide(const Commande *commande)
 
     /*
      * 5. Vérifier tous les caractères de la description.
-     *    On arrête la boucle lorsqu'on atteint le '\0'.
+     *    On arrête la boucle lorsqu'on atteint '\0'.
      */
     for (i = 0; commande->description[i] != '\0'; i++)
     {
@@ -115,16 +114,54 @@ int commande_est_valide(const Commande *commande)
 Commande *commande_initialiser(int id, const char *description, const char *demandeur,
                                int duree, int priorite, int arrivee)
 {
-    /* TODO - MEMBRE A : commande_initialiser.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)id;
-    (void)description;
-    (void)demandeur;
-    (void)duree;
-    (void)priorite;
-    (void)arrivee;
-    return NULL;
-}
+
+        if (description == NULL || demandeur == NULL)
+        {
+            return NULL;
+        }
+
+        if (strlen(description) >= TAILLE_DESCRIPTION)
+        {
+            return NULL;
+        }
+
+        Commande *commande = malloc(sizeof(Commande));
+
+        if (commande == NULL)
+        {
+            return NULL;
+        }
+
+        commande->demandeur = NULL;
+
+        commande->id = id;
+        strcpy(commande->description, description);
+        commande->duree = duree;
+        commande->priorite = priorite;
+        commande->arrivee = arrivee;
+        commande->debut = -1;
+        commande->fin = -1;
+
+        commande->demandeur = malloc(strlen(demandeur) + 1);
+
+        if (commande->demandeur == NULL)
+        {
+            commande_liberer(commande);
+            return NULL;
+        }
+
+        strcpy(commande->demandeur, demandeur);
+
+        if (commande_est_valide(commande) == 0)
+        {
+            commande_liberer(commande);
+            return NULL;
+        }
+
+        return commande;
+    }
+
+
 
 void commande_liberer(Commande *commande)
 {
