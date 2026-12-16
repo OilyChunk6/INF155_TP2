@@ -38,27 +38,81 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
 
 int simulation_prochaine_arrivee(const Atelier *atelier)
 {
-    /* TODO - MEMBRE B : simulation_prochaine_arrivee.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    return -1;
+    int prochaine = -1;
+
+    if (atelier == NULL) {
+        return -1;
+    }
+    for (int i = 0; i < atelier->nb_commandes; i++) {
+        const Commande *c = atelier->commandes[i];
+        if (c->debut == -1 && (prochaine == -1 || c->arrivee < prochaine)) {
+            prochaine = c->arrivee;
+        }
+    }
+    return prochaine;
 }
 
 int simulation_executer(Atelier *atelier)
 {
-    /* TODO - MEMBRE B : simulation_executer.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)reinitialiser_resultats; /* Auxiliaire fourni a utiliser. */
-    return 0;
+    if (atelier == NULL || atelier->nb_commandes == 0) {
+        return 0;
+    }
+
+    reinitialiser_resultats(atelier);
+
+    int instant = 0;
+    int nb_traitees = 0;
+
+    while (nb_traitees < atelier->nb_commandes) {
+        int indice = simulation_selectionner_commande(atelier, instant);
+
+        if (indice == -1) {
+            int prochaine = simulation_prochaine_arrivee(atelier);
+            if (prochaine == -1) {          /* ne devrait pas arriver */
+                reinitialiser_resultats(atelier);
+                return 0;
+            }
+            instant = prochaine;
+        } else {
+            Commande *commande = atelier->commandes[indice];
+
+            if (commande->duree > INT_MAX - instant) {   /* fin > INT_MAX */
+                reinitialiser_resultats(atelier);
+                return 0;
+            }
+            commande->debut = instant;
+            commande->fin = instant + commande->duree;
+            instant = commande->fin;
+            nb_traitees++;
+        }
+    }
+
+    atelier->simulation_valide = 1;
+    return 1;
 }
 
 double simulation_attente_moyenne(const Atelier *atelier)
 {
-    /* TODO - MEMBRE C : simulation_attente_moyenne.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    return -1.0;
+    /* DONE - MEMBRE C : simulation_attente_moyenne.*/
+    if (atelier == NULL || atelier->simulation_valide == 0)
+    {
+        return -1.0;
+    }
+
+    if (atelier->nb_commandes == 0)
+    {
+        return -1.0;
+    }
+
+    double attente_totale = 0.0;
+
+    for (int i = 0; i < atelier->nb_commandes; i++)
+    {
+        attente_totale += atelier->commandes[i]->debut
+                         - atelier->commandes[i]->arrivee;
+    }
+
+    return attente_totale / atelier->nb_commandes;
 }
 
 /* FOURNIE - fonction complete, a conserver. */
