@@ -27,12 +27,50 @@ static void reinitialiser_resultats(Atelier *atelier)
 
 int simulation_selectionner_commande(const Atelier *atelier, int instant)
 {
-    /* TODO - MEMBRE A : simulation_selectionner_commande.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)instant;
-    (void)precede; /* Auxiliaire fourni a utiliser. */
-    return -1;
+    if (atelier == NULL)
+    {
+        return -1;
+    }
+
+    int meilleur = -1;
+
+    for (int i = 0; i < atelier->nb_commandes; i++)
+    {
+        const Commande *commande = atelier->commandes[i];
+
+        if (commande->arrivee <= instant && commande->debut == -1)
+        {
+            if (meilleur == -1)
+            {
+                meilleur = i;
+            }
+            else
+            {
+                const Commande *choisie = atelier->commandes[meilleur];
+
+                if (commande->priorite < choisie->priorite)
+                {
+                    meilleur = i;
+                }
+                else if (commande->priorite == choisie->priorite)
+                {
+                    if (commande->arrivee < choisie->arrivee)
+                    {
+                        meilleur = i;
+                    }
+                    else if (commande->arrivee == choisie->arrivee)
+                    {
+                        if (commande->id < choisie->id)
+                        {
+                            meilleur = i;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return meilleur;
 }
 
 int simulation_prochaine_arrivee(const Atelier *atelier)

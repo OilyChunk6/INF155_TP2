@@ -88,11 +88,30 @@ int atelier_ajouter(Atelier *atelier, const Commande *commande){
 
 int atelier_supprimer(Atelier *atelier, int id)
 {
-    /* TODO - MEMBRE A : atelier_supprimer.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
-    (void)atelier;
-    (void)id;
-    return 0;
+    if (atelier == NULL)
+    {
+        return 0;
+    }
+
+    int indice = atelier_rechercher(atelier, id);
+
+    if (indice == -1)
+    {
+        return 0;
+    }
+
+    commande_liberer(atelier->commandes[indice]);
+
+    for (int i = indice; i < atelier->nb_commandes - 1; i++)
+    {
+        atelier->commandes[i] = atelier->commandes[i + 1];
+    }
+
+    atelier->nb_commandes--;
+    atelier->commandes[atelier->nb_commandes] = NULL;
+    atelier->simulation_valide = 0;
+
+    return 1;
 }
 
 int atelier_modifier_priorite(Atelier *atelier, int id, int nouvelle_priorite)
