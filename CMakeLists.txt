@@ -7,19 +7,6 @@ include_directories(.)
 include_directories(__MACOSX)
 
 add_executable(INF155_TP2
-        __MACOSX/._atelier.c
-        __MACOSX/._atelier.h
-        __MACOSX/._commande.c
-        __MACOSX/._commande.h
-        __MACOSX/._fichiers.c
-        __MACOSX/._fichiers.h
-        __MACOSX/._interface.c
-        __MACOSX/._interface.h
-        __MACOSX/._lecture.c
-        __MACOSX/._lecture.h
-        __MACOSX/._main.c
-        __MACOSX/._simulation.c
-        __MACOSX/._simulation.h
         atelier.c
         atelier.h
         commande.c
