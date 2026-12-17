@@ -1,5 +1,4 @@
 #include "atelier.h"
-
 #include <limits.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -7,6 +6,9 @@
 /* FOURNIE - fonction complete, a conserver. */
 Atelier *atelier_initialiser(void)
 {
+    if (atelier == NULL) {
+        return;
+    }
     Atelier *atelier = malloc(sizeof *atelier);
     if (atelier != NULL) {
         atelier_reinitialiser(atelier);
@@ -16,7 +18,7 @@ Atelier *atelier_initialiser(void)
 
 void atelier_reinitialiser(Atelier *atelier)
 {
-    /* TODO - MEMBRE B : atelier_reinitialiser.
+    /* DONE - MEMBRE B : atelier_reinitialiser.
        Retirer l'instruction provisoire et respecter le contrat de l'enonce. */
     atelier->commandes=NULL;
     atelier->nb_commandes=0;
@@ -26,22 +28,22 @@ void atelier_reinitialiser(Atelier *atelier)
 
 int atelier_rechercher(const Atelier *atelier, int id)
 {
-    /* TODO - MEMBRE B : atelier_rechercher.
-       Retirer les instructions provisoires et respecter le contrat de l'enonce. */
     if (atelier == NULL || atelier->commandes == NULL) {
         return -1;
     }
+
     for (int i = 0; i < atelier->nb_commandes; i++) {
         if (id == atelier->commandes[i]->id) {
             return i;
         }
     }
 
+    return -1;
 }
 
 int atelier_agrandir(Atelier *atelier)
 {
-    /* TODO - MEMBRE B : atelier_agrandir.
+    /* DONE - MEMBRE B : atelier_agrandir.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
     if (atelier->nb_commandes < atelier->capacite) {
         return 1;
@@ -68,7 +70,7 @@ int atelier_agrandir(Atelier *atelier)
 }
 
 int atelier_ajouter(Atelier *atelier, const Commande *commande){
-    /* TODO - MEMBRE B : atelier_ajouter.
+    /* DONE - MEMBRE B : atelier_ajouter.
        Retirer les instructions provisoires et respecter le contrat de l'enonce. */
     if (atelier == NULL || !commande_est_valide(commande)) {
         return 0;

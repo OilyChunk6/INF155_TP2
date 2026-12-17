@@ -40,7 +40,8 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
 
         if (commande->arrivee <= instant && commande->debut == -1)
         {
-            if (meilleur == -1)
+            // nouvelle version avec le code forunis du prof (precede)
+            /*if (meilleur == -1)
             {
                 meilleur = i;
             }
@@ -66,6 +67,10 @@ int simulation_selectionner_commande(const Atelier *atelier, int instant)
                         }
                     }
                 }
+            }*/
+            if (meilleur == -1 || precede(commande, atelier->commandes[meilleur]))
+            {
+                meilleur = i;
             }
         }
     }
