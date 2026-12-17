@@ -6,10 +6,11 @@
 /* FOURNIE - fonction complete, a conserver. */
 Atelier *atelier_initialiser(void)
 {
-    if (atelier == NULL) {
-        return;
-    }
     Atelier *atelier = malloc(sizeof *atelier);
+    if (atelier == NULL) {
+        return NULL;
+    }
+
     if (atelier != NULL) {
         atelier_reinitialiser(atelier);
     }
